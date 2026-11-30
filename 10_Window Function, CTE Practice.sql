@@ -71,6 +71,8 @@ ORDER BY salary DESC;
 
 --Lead and Lag (Sequential Analysis)
 --11. Use the LAG() function to compare each employee's salary with the salary of the employee hired immediately before them in the company.
+SELECT employee_id, first_name, hire_date, salary, LAG(employee_id) OVER(PARTITION BY hire_date) as previous_hired 
+FROM employees;
 
 
 --12. Calculate the difference in days between an employee's HIRE_DATE and the next employee's HIRE_DATE within the same department using LEAD().
@@ -80,6 +82,8 @@ ORDER BY salary DESC;
 --14. Display the previous, current, and next salary for employees within the IT department (Department 60), ordered by salary descending.
 
 --15. Use a CTE to find departments where the salary gap between the highest earner and the second-highest earner is greater than $2,000.
+
+
 
 
 --Percentiles, Quartiles, and Distribution
